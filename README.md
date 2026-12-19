@@ -1,5 +1,7 @@
 # cf-webmcp
 
+> **T4H architecture direction (2026-12-19): estate-based, event-driven only.** The upstream-derived per-customer-domain deployment model documented below is not the T4H target and must not be used for T4H rollout. See [T4H WebMCP estate architecture](docs/T4H-ESTATE-ARCHITECTURE.md). This branch records the architecture correction; it does not claim the runtime has been converted.
+
 [![CI](https://github.com/basgr/cf-webmcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/basgr/cf-webmcp/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A Cloudflare Worker that sits in front of a website and equips it with [WebMCP](https://github.com/webmachinelearning/webmcp). One TOML file in, every WebMCP-aware browser sees the site's tools out.
