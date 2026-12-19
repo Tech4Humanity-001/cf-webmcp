@@ -1,6 +1,6 @@
 # Deployment
 
-`cf-webmcp` is a single Cloudflare Worker per customer domain. You fork this repo, write a TOML, and run `wrangler deploy`. No SaaS layer.
+> **T4H deployment policy: shared estate Worker, event-driven only.** The per-customer-domain deployment instructions below describe the upstream-derived product's legacy deployment model; they are not approved for T4H. Do not fork/deploy one Worker per domain or create per-site runtimes. T4H implementation must use the existing shared estate Worker and event-driven lifecycle described in [T4H estate architecture](T4H-ESTATE-ARCHITECTURE.md). The runtime conversion is not yet implemented or verified. Do not follow the legacy quick-start deployment steps for T4H production.
 
 ## Prerequisites
 
