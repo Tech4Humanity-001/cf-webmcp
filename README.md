@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/basgr/cf-webmcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/basgr/cf-webmcp/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A Cloudflare Worker that sits in front of a website and equips it with [WebMCP](https://github.com/webmachinelearning/webmcp). One TOML file in, every WebMCP-aware browser sees the site's tools out.
+An upstream-derived publisher-side WebMCP implementation being assessed for reusable components within T4H's shared estate. Its original per-domain proxy/deployment model is retained as reference code only; it is not the T4H deployment architecture. T4H requires one shared estate capability, event-driven lifecycle and no per-site Worker fleet.
 
 > Not affiliated with Cloudflare. The `cf-` prefix only reflects that the project runs exclusively on Cloudflare primitives - this is not an official Cloudflare product.
 
