@@ -1,7 +1,7 @@
 {
   "name": "cf-webmcp",
   "version": "0.6.2",
-  "description": "WebMCP at the edge: a Cloudflare Worker that equips any website with WebMCP from a single TOML config.",
+  "description": "WebMCP publisher-side components being evaluated for integration into a shared, event-driven T4H estate runtime; no per-domain Worker deployments.",
   "license": "MIT",
   "private": false,
   "type": "module",
