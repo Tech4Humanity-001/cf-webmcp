@@ -203,7 +203,7 @@ const InputSchema = z
   .object({
     type: z.literal("object"),
     required: z.array(z.string()).optional().default([]),
-    properties: z.record(InputSchemaProperty).optional().default({}),
+    properties: z.record(z.string(), InputSchemaProperty).optional().default({}),
   })
   .superRefine((schema, ctx) => {
     // Only declared properties reach an executor, a POST body or the exec cache key. A required name
@@ -246,7 +246,7 @@ const DomExtractExecutor = z.object({
 
 const Projection = z.object({
   type: z.enum(["array", "first", "raw"]).default("raw"),
-  fields: z.record(z.string()).optional(),
+  fields: z.record(z.string(), z.string()).optional(),
 });
 
 const HttpJsonExecutor = z.object({
