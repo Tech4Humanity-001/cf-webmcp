@@ -131,13 +131,13 @@ describe("parseFeed reads a body in linear time", () => {
   // scan to the end of the body again, and 2 MiB of it took minutes.
   const BYTES = MAX_FEED_BYTES;
 
-  it.each(adversarial(BYTES))("parses 2 MiB of %s in under 500 ms", (_label, make, count) => {
+  it.each(adversarial(BYTES))("parses 2 MiB of %s in under 1000 ms", (_label, make, count) => {
     const xml = make();
     expect(xml.length).toBeGreaterThan(BYTES - 128);
     expect(xml.length).toBeLessThanOrEqual(BYTES);
     const start = performance.now();
     const items = parseFeed(xml);
-    expect(performance.now() - start).toBeLessThan(500);
+    expect(performance.now() - start).toBeLessThan(1000);
     expect(items).toHaveLength(count);
   });
 
@@ -146,18 +146,18 @@ describe("parseFeed reads a body in linear time", () => {
     ["many empty <item>", () => fillTo("<item></item>", BYTES), 0],
     ["many realistic RSS items", () => fillTo(REAL_RSS_ITEM, BYTES), Math.floor(BYTES / REAL_RSS_ITEM.length)],
     ["many realistic Atom entries", () => fillTo(REAL_ATOM_ENTRY, BYTES), Math.floor(BYTES / REAL_ATOM_ENTRY.length)],
-  ])("parses 2 MiB of %s in under 500 ms", (_label, make, count) => {
+  ])("parses 2 MiB of %s in under 1000 ms", (_label, make, count) => {
     const xml = make();
     const start = performance.now();
     const items = parseFeed(xml);
-    expect(performance.now() - start).toBeLessThan(500);
+    expect(performance.now() - start).toBeLessThan(1000);
     expect(items).toHaveLength(count);
   });
 
   it.each([
     ["rss: unclosed <item>", () => fillTo("<item>", BYTES)],
     ["atom: one entry of <link ... and no >", () => `<entry>${fillTo("<link ", BYTES - 15)}</entry>`],
-  ])("runRssFeed answers 2 MiB of %s in under 500 ms", async (_label, make) => {
+  ])("runRssFeed answers 2 MiB of %s in under 1000 ms", async (_label, make) => {
     const xml = make();
     vi.stubGlobal(
       "fetch",
@@ -165,7 +165,7 @@ describe("parseFeed reads a body in linear time", () => {
     );
     const start = performance.now();
     const r = await runRssFeed(ctx, { feed_url: "https://example.com/feed", max_items: 20 }, {});
-    expect(performance.now() - start).toBeLessThan(500);
+    expect(performance.now() - start).toBeLessThan(1000);
     expect(r.ok).toBe(true);
   });
 

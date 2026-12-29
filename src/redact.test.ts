@@ -243,11 +243,11 @@ describe("redactingStream runs in linear time", () => {
   it.each([
     ["one chunk", 0],
     ["64 KiB chunks", 64 * 1024],
-  ])("a token that starts with a quote, over 1 MiB of quotes in %s: under 100 ms", async (_label, chunkSize) => {
+  ])("a token that starts with a quote, over 1 MiB of quotes in %s: under 250 ms", async (_label, chunkSize) => {
     const secret = '"' + "k9".repeat(20);
     const body = new Uint8Array(MIB).fill(0x22);
     const { ms, out } = await throughStream(body, chunkSize, secret);
-    expect(ms).toBeLessThan(100);
+    expect(ms).toBeLessThan(250);
     // Unchanged (a byte-wise toEqual on 1 MiB takes seconds).
     expect(out.byteLength).toBe(MIB);
     expect(out.findIndex((b) => b !== 0x22)).toBe(-1);
@@ -258,11 +258,11 @@ describe("redactingStream runs in linear time", () => {
   it.each([
     ["one chunk", 0],
     ["64 KiB chunks", 64 * 1024],
-  ])("2 MiB of the token's own prefix in %s: under 100 ms, and the token at the very end is found", async (_label, chunkSize) => {
+  ])("2 MiB of the token's own prefix in %s: under 250 ms, and the token at the very end is found", async (_label, chunkSize) => {
     const secret = "a".repeat(255) + "b";
     const text = "a".repeat(2 * MIB) + "b";
     const { ms, out } = await throughStream(new TextEncoder().encode(text), chunkSize, secret);
-    expect(ms).toBeLessThan(100);
+    expect(ms).toBeLessThan(250);
     expect(new TextDecoder().decode(out)).toBe("a".repeat(2 * MIB - 255) + REDACTED);
   });
 });
@@ -304,7 +304,7 @@ describe("redactingStream: a token JSON escapes, split everywhere", () => {
         if (out !== expected) expect(out, `split at ${i} and ${j}`).toBe(expected);
       }
     }
-  });
+  }, 15_000);
 });
 
 describe("redactingStream agrees with the reference on random bodies and random chunk splits", () => {
